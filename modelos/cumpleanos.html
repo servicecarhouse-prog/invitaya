@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de cumpleaños</title>
+<meta property="og:title" content="¡Estás invitado a mi cumpleaños!">
+<meta property="og:description" content="Toca para ver la fecha, el lugar y confirmar tu asistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 35,                 // pon demo: false en las invitaciones reales
+  titulo: 'Cumpleaños de Mateo',
+  nombres: 'Mateo',
+  edad: '5',
+  subtitulo: '¡Cumplo 5 años y quiero celebrarlo contigo!',
+  mensaje: 'Habrá juegos, torta, sorpresas y mucha diversión. ¡No faltes!',
+  fecha: '2027-03-20T16:00:00',           // año-mes-díaThora:min
+  duracionHoras: 4,
+  lugar: 'Casa de la familia',
+  direccion: 'Av. Ejemplo 123, Surquillo, Lima',
+  vestimenta: 'Ropa cómoda para jugar',
+  regalo: '',                              // déjalo vacío si no aplica
+  whatsapp: '51900000000'                  // WhatsApp del anfitrión (recibe las confirmaciones)
+};
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#2B2140;background:#FFF8EC;line-height:1.5}
+h1,h2,.num{font-family:Fredoka,system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 110px}
+.portada{position:relative;overflow:hidden;text-align:center;padding:64px 20px 56px;background:#FFD23F;border-radius:0 0 40px 40px}
+.confeti span{position:absolute;border-radius:50%;opacity:.9}
+.etiqueta{display:inline-block;background:#2B2140;color:#FFD23F;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:20px}
+.portada h1{font-size:64px;line-height:1;margin:18px 0 6px;color:#2B2140}
+.edad{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;background:#EE4266;color:#fff;font-family:Fredoka;font-size:64px;font-weight:700;margin:10px auto;box-shadow:0 8px 0 #B82A4A;transform:rotate(-6deg)}
+.portada p{font-size:19px;font-weight:700;margin:12px auto 0;max-width:340px}
+.tarjeta{background:#fff;border-radius:28px;padding:26px 22px;margin-top:22px;box-shadow:0 4px 0 #F0E3C8;text-align:center}
+.tarjeta h2{margin:0 0 10px;font-size:24px;color:#EE4266}
+.fecha{display:flex;justify-content:center;align-items:center;gap:16px}
+.fecha .num{font-size:60px;font-weight:700;line-height:1;color:#3BCEAC}
+.fecha .lado{text-align:left;font-weight:700}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.cuenta div{background:#2B2140;color:#fff;border-radius:16px;padding:10px 0}
+.cuenta b{display:block;font-family:Fredoka;font-size:28px}
+.cuenta small{font-size:12px;opacity:.85}
+.cuenta-fin{font-family:Fredoka;font-size:24px;color:#EE4266;margin:0}
+.botones{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:16px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#EE4266;color:#fff}.btn-2{background:#FFF3D6;color:#2B2140}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{height:50px;border:2px solid #F0E3C8;border-radius:14px;padding:0 14px;font:inherit;background:#FFFDF8}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:2px solid #F0E3C8;border-radius:14px;padding:12px;font-weight:600}
+.rsvp-aviso{color:#B82A4A;font-size:14px;min-height:1em;margin:0}
+.pie{text-align:center;font-size:13px;color:#6B6080;margin-top:30px}
+.aparece{opacity:0;transform:translateY(20px);transition:.6s}.aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="confeti" aria-hidden="true">
+    <span style="width:18px;height:18px;background:#EE4266;top:20px;left:8%"></span>
+    <span style="width:12px;height:12px;background:#3BCEAC;top:60px;left:80%"></span>
+    <span style="width:22px;height:22px;background:#0EAD69;top:160px;left:88%"></span>
+    <span style="width:14px;height:14px;background:#540D6E;top:220px;left:6%"></span>
+    <span style="width:10px;height:10px;background:#EE4266;top:300px;left:75%"></span>
+    <span style="width:16px;height:16px;background:#3BCEAC;top:120px;left:14%"></span>
+  </div>
+  <span class="etiqueta">¡Estás invitado!</span>
+  <h1 data-campo="nombres">Mateo</h1>
+  <div class="edad" data-campo="edad" data-opcional>5</div>
+  <p data-campo="subtitulo"></p>
+</header>
+
+<main class="wrap">
+  <section class="tarjeta aparece">
+    <h2>Ven a celebrar</h2>
+    <p data-campo="mensaje" style="margin:0;font-size:17px"></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Cuándo?</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Dónde?</h2>
+    <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Vestimenta</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Regalo</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Vienes?</h2>
+    <form data-rsvp>
+      <label>Tu nombre<input type="text" name="nombre" autocomplete="name"></label>
+      <label>¿Cuántos vienen?<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> ¡Sí voy!</label>
+        <label><input type="radio" name="asiste" value="no"> No podré</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+</body>
+</html>

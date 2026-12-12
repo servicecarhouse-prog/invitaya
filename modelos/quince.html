@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de quinceañero</title>
+<meta property="og:title" content="Mis 15 años — estás invitado">
+<meta property="og:description" content="Toca para ver la fecha, el lugar y confirmar tu asistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 59,
+  titulo: 'Mis 15 años — Camila',
+  nombres: 'Camila',
+  subtitulo: 'Una noche para recordar siempre',
+  mensaje: 'Hay momentos que se esperan toda la vida. Quiero compartir contigo la noche en que celebro mis quince años.',
+  padres: 'Junto a mis padres, Rosa y Javier',
+  padrinos: 'Padrinos: Carmen y Miguel',
+  fecha: '2027-05-22T20:00:00',
+  duracionHoras: 6,
+  lugar: 'Recepciones El Olivar',
+  direccion: 'Av. Ejemplo 789, Los Olivos, Lima',
+  vestimenta: 'Formal / etiqueta',
+  regalo: 'Lluvia de sobres',
+  whatsapp: '51900000000'
+};
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,system-ui,sans-serif;color:#F4ECF7;background:#1E1030;line-height:1.6}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 110px}
+.portada{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(circle at 50% 30%,#4A2470 0%,#1E1030 70%);position:relative;overflow:hidden}
+.brillo{position:absolute;width:4px;height:4px;border-radius:50%;background:#E9C46A;box-shadow:0 0 8px #E9C46A}
+.portada small{font-family:'Playfair Display',serif;letter-spacing:6px;text-transform:uppercase;color:#E9C46A;font-size:14px}
+.quince{font-family:'Playfair Display',serif;font-size:120px;line-height:1;color:#E9C46A;margin:10px 0 0}
+.portada h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:72px;line-height:1.1;margin:0;color:#fff}
+.portada p{font-size:17px;color:#D8C8E6;margin:10px 0 0}
+.linea{width:120px;height:1px;background:#E9C46A;margin:22px auto}
+.tarjeta{border:1px solid rgba(233,196,106,.45);border-radius:22px;padding:28px 22px;margin-top:22px;text-align:center;background:rgba(255,255,255,.04)}
+.tarjeta h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;line-height:1.1;margin:0 0 10px;color:#E9C46A}
+.fecha{display:flex;justify-content:center;align-items:center;gap:18px}
+.fecha .num{font-family:'Playfair Display',serif;font-size:64px;line-height:1;color:#fff}
+.fecha .lado{text-align:left;color:#D8C8E6}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cuenta div{border:1px solid rgba(233,196,106,.45);border-radius:14px;padding:10px 0}
+.cuenta b{display:block;font-family:'Playfair Display',serif;font-size:28px;color:#E9C46A}
+.cuenta small{font-size:12px;color:#D8C8E6}
+.cuenta-fin{font-family:'Great Vibes';font-size:34px;color:#E9C46A;margin:0}
+.botones{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#E9C46A;color:#1E1030}.btn-2{background:transparent;color:#E9C46A;border:1px solid #E9C46A}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px;color:#F4ECF7}
+input[type=text],select{height:50px;border:1px solid rgba(233,196,106,.5);border-radius:14px;padding:0 14px;font:inherit;background:#2A1842;color:#fff}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:1px solid rgba(233,196,106,.5);border-radius:14px;padding:12px;font-weight:400}
+.rsvp-aviso{color:#F4A6B8;font-size:14px;min-height:1em;margin:0}
+.pie{text-align:center;font-size:13px;color:#B9A6CC;margin-top:30px}
+.aparece{opacity:0;transform:translateY(24px);transition:.9s}.aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="portada">
+  <span class="brillo" aria-hidden="true" style="top:12%;left:18%"></span>
+  <span class="brillo" aria-hidden="true" style="top:22%;left:82%"></span>
+  <span class="brillo" aria-hidden="true" style="top:68%;left:10%"></span>
+  <span class="brillo" aria-hidden="true" style="top:78%;left:86%"></span>
+  <span class="brillo" aria-hidden="true" style="top:40%;left:92%"></span>
+  <small>Mis quince años</small>
+  <div class="quince" aria-hidden="true">XV</div>
+  <h1 data-campo="nombres"></h1>
+  <p data-campo="subtitulo"></p>
+</header>
+
+<main class="wrap">
+  <section class="tarjeta aparece">
+    <p data-campo="mensaje" style="margin:0;font-size:17px;font-style:italic"></p>
+    <div class="linea"></div>
+    <p data-campo="padres" data-opcional style="margin:0;color:#E9C46A"></p>
+    <p data-campo="padrinos" data-opcional style="margin:4px 0 0;color:#D8C8E6"></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>La noche</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>Recepción</h2>
+    <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0;color:#D8C8E6" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Vestimenta</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Regalo</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>Confirma</h2>
+    <form data-rsvp>
+      <label>Tu nombre<input type="text" name="nombre" autocomplete="name"></label>
+      <label>¿Cuántos asistirán?<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> Asistiré</label>
+        <label><input type="radio" name="asiste" value="no"> No podré</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+</body>
+</html>

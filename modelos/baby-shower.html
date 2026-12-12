@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de baby shower</title>
+<meta property="og:title" content="¡Te invitamos a nuestro baby shower!">
+<meta property="og:description" content="Toca para ver la fecha, el lugar y confirmar tu asistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 39,
+  titulo: 'Baby shower de Valentina',
+  nombres: 'Valentina',
+  subtitulo: 'Ya viene en camino y queremos celebrarlo contigo',
+  mensaje: 'Acompáñanos a darle la bienvenida con juegos, dulces y mucho cariño.',
+  padres: 'Con amor, Andrea y Luis',
+  fecha: '2027-04-10T15:30:00',
+  duracionHoras: 4,
+  lugar: 'Salón Los Girasoles',
+  direccion: 'Calle Ejemplo 456, San Borja, Lima',
+  vestimenta: 'Tonos pastel',
+  regalo: 'Pañales (etapa 2 o 3) o lo que nazca de tu corazón',
+  whatsapp: '51900000000'
+};
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;color:#3D4660;background:#F3F7FB;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 110px}
+.portada{position:relative;text-align:center;padding:70px 20px 80px;background:#CFE4F5;overflow:hidden}
+.nube{position:absolute;background:#fff;border-radius:60px;opacity:.85}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nube::before{width:50%;height:140%;left:15%;top:-60%}.nube::after{width:35%;height:110%;right:15%;top:-40%}
+.portada small{position:relative;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;color:#5B7BA8}
+.portada h1{position:relative;font-family:Pacifico,cursive;font-weight:400;font-size:60px;line-height:1.1;margin:14px 0 4px;color:#3D4660}
+.portada p{position:relative;font-size:18px;font-weight:600;max-width:340px;margin:8px auto 0}
+.ola{display:block;width:100%;height:40px;margin-top:-40px;position:relative}
+.tarjeta{background:#fff;border-radius:26px;padding:26px 22px;margin-top:20px;text-align:center;box-shadow:0 6px 24px rgba(91,123,168,.12)}
+.tarjeta h2{font-family:Pacifico,cursive;font-weight:400;font-size:26px;margin:0 0 10px;color:#E59BB4}
+.fecha{display:flex;justify-content:center;align-items:center;gap:16px}
+.fecha .num{font-size:58px;font-weight:700;line-height:1;color:#5B7BA8}
+.fecha .lado{text-align:left;font-weight:700}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.cuenta div{background:#F7E1E9;border-radius:18px;padding:10px 0}
+.cuenta b{display:block;font-size:26px;color:#3D4660}
+.cuenta small{font-size:12px}
+.cuenta-fin{font-family:Pacifico;font-size:24px;color:#E59BB4;margin:0}
+.botones{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#5B7BA8;color:#fff}.btn-2{background:#EAF2FA;color:#3D4660}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;padding:0 14px;font:inherit;background:#FBFDFF}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:2px solid #E2EAF3;border-radius:14px;padding:12px;font-weight:600}
+.rsvp-aviso{color:#A33A5E;font-size:14px;min-height:1em;margin:0}
+.pie{text-align:center;font-size:13px;color:#6B7590;margin-top:30px}
+.aparece{opacity:0;transform:translateY(20px);transition:.7s}.aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="nube" aria-hidden="true" style="width:120px;height:40px;top:40px;left:-20px"></div>
+  <div class="nube" aria-hidden="true" style="width:90px;height:30px;top:120px;right:-10px"></div>
+  <div class="nube" aria-hidden="true" style="width:70px;height:24px;bottom:70px;left:12%"></div>
+  <small>Baby shower</small>
+  <h1 data-campo="nombres"></h1>
+  <p data-campo="subtitulo"></p>
+</header>
+<svg class="ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q50 0 100 20 T200 20 T300 20 T400 20 V40 H0z" fill="#F3F7FB"/></svg>
+
+<main class="wrap">
+  <section class="tarjeta aparece">
+    <h2>Con mucho amor</h2>
+    <p data-campo="mensaje" style="margin:0;font-size:17px"></p>
+    <p data-campo="padres" data-opcional style="margin:12px 0 0;font-weight:700;color:#5B7BA8"></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>Fecha</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>Lugar</h2>
+    <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Vestimenta</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Sugerencia de regalo</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Nos acompañas?</h2>
+    <form data-rsvp>
+      <label>Tu nombre<input type="text" name="nombre" autocomplete="name"></label>
+      <label>¿Cuántos vienen?<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> Sí asistiré</label>
+        <label><input type="radio" name="asiste" value="no"> No podré</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+</body>
+</html>

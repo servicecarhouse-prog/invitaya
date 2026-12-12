@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de boda</title>
+<meta property="og:title" content="Nos casamos — estás invitado">
+<meta property="og:description" content="Toca para ver la fecha, el lugar y confirmar tu asistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 69,
+  titulo: 'Boda de Daniela y Sebastián',
+  nombres: 'Daniela & Sebastián',
+  subtitulo: 'Nos casamos',
+  mensaje: 'Con la bendición de Dios y de nuestros padres, tenemos el honor de invitarte a celebrar nuestro matrimonio.',
+  ceremonia: 'Ceremonia religiosa · Parroquia San Ejemplo · 5:00 p. m.',
+  fecha: '2027-06-19T19:00:00',
+  duracionHoras: 7,
+  lugar: 'Casa Hacienda Los Sauces',
+  direccion: 'Carretera Ejemplo km 12, Pachacámac, Lima',
+  vestimenta: 'Formal · evitar el color blanco',
+  regalo: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, habrá lluvia de sobres.',
+  whatsapp: '51900000000'
+};
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Jost,system-ui,sans-serif;color:#2F3A32;background:#F7F4EC;line-height:1.65}
+.wrap{max-width:520px;margin:0 auto;padding:0 22px 110px}
+.serif{font-family:'Cormorant Garamond',serif}
+.portada{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;position:relative}
+.marco{position:absolute;inset:18px;border:1px solid #9BAF97;border-radius:200px 200px 16px 16px;pointer-events:none}
+.portada small{letter-spacing:6px;text-transform:uppercase;font-size:13px;color:#6E8466}
+.portada h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:58px;line-height:1.05;margin:16px 0;color:#2F3A32}
+.portada .fechita{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:#6E8466}
+.rama{width:150px;height:auto;color:#9BAF97;margin-top:24px}
+.bloque{text-align:center;padding:34px 0;border-top:1px solid #DDD8C8}
+.bloque h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;margin:0 0 10px;color:#4F6447}
+.fecha{display:flex;justify-content:center;align-items:center;gap:20px}
+.fecha .num{font-family:'Cormorant Garamond',serif;font-size:72px;line-height:1;color:#4F6447}
+.fecha .lado{text-align:left}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.cuenta div{background:#fff;border-radius:12px;padding:10px 0}
+.cuenta b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;color:#4F6447;line-height:1.2}
+.cuenta small{font-size:12px;color:#5E6A60}
+.cuenta-fin{font-family:'Cormorant Garamond';font-size:30px;color:#4F6447;margin:0}
+.botones{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:4px;font-weight:500;letter-spacing:1px;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#4F6447;color:#fff}.btn-2{background:transparent;color:#4F6447;border:1px solid #4F6447}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:500;font-size:14px;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{height:50px;border:1px solid #CFC9B6;border-radius:4px;padding:0 14px;font:inherit;background:#fff}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:1px solid #CFC9B6;border-radius:4px;padding:12px;background:#fff}
+.rsvp-aviso{color:#9A3B2E;font-size:14px;min-height:1em;margin:0}
+.pie{text-align:center;font-size:13px;color:#5E6A60;margin-top:30px}
+.aparece{opacity:0;transform:translateY(20px);transition:1s}.aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="marco" aria-hidden="true"></div>
+  <small data-campo="subtitulo"></small>
+  <h1 data-campo="nombres"></h1>
+  <div class="fechita"><span data-campo="dia"></span> de <span data-campo="mes"></span> de <span data-campo="anio"></span></div>
+  <svg class="rama" viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+    <path d="M5 20 H145"/>
+    <path d="M40 20c6-10 16-12 22-10-4 6-12 10-22 10zM40 20c6 10 16 12 22 10-4-6-12-10-22-10z"/>
+    <path d="M88 20c6-10 16-12 22-10-4 6-12 10-22 10zM88 20c6 10 16 12 22 10-4-6-12-10-22-10z"/>
+    <circle cx="75" cy="20" r="3"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section class="bloque aparece">
+    <p data-campo="mensaje" class="serif" style="margin:0;font-size:22px;font-style:italic;line-height:1.4"></p>
+    <p data-campo="ceremonia" data-opcional style="margin:16px 0 0;color:#5E6A60"></p>
+  </section>
+
+  <section class="bloque aparece">
+    <h2>Fecha</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="bloque aparece">
+    <h2>Recepción</h2>
+    <p style="margin:0;font-weight:500;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0;color:#5E6A60" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="bloque aparece" data-bloque>
+    <h2>Código de vestimenta</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="bloque aparece" data-bloque>
+    <h2>Regalos</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="bloque aparece">
+    <h2>Confirma tu asistencia</h2>
+    <form data-rsvp>
+      <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name"></label>
+      <label>Número de invitados<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> Asistiré</label>
+        <label><input type="radio" name="asiste" value="no"> No podré</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+</body>
+</html>
