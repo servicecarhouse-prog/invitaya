@@ -25,8 +25,9 @@ window.DATOS = {
   regalo: 'Pañales (etapa 2 o 3) o lo que nazca de tu corazón',
   whatsapp: '51900000000',
   colorJuego: '#E59BB4',
-  juegos: {                       // borra "raspa" si no quieren revelar el sexo
-    raspa: { texto: '¡Es niña!', detalle: 'Valentina llega en mayo', color: '#D9668E' },
+  juegos: {                       // borra "revelacion" si no quieren revelar el sexo
+    // código niño: 'SW52aXRhWWEtbmlubw=='  ·  código niña: 'SW52aXRhWWEtbmluYQ=='
+    revelacion: { cuando: '2027-04-10T17:00:00', codigo: 'SW52aXRhWWEtbmluYQ==', mensaje: '¡Bienvenida, Valentina!' },
     memoria: { fichas: ['🍼', '🧸', '👶', '🎀', '🌙', '⭐'] }
   }
 };
@@ -85,7 +86,7 @@ input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;
 
   <section class="tarjeta aparece" data-bloque>
     <h2>¿Niño o niña?</h2>
-    <div data-juego="raspa"></div>
+    <div data-juego="revelacion"></div>
   </section>
 
   <section class="tarjeta aparece" data-bloque>

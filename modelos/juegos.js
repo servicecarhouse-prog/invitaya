@@ -37,9 +37,9 @@
 
   var acento = D.colorJuego || '#EE4266';
 
-  function confeti() {
-    var cols = ['#EE4266', '#FFD23F', '#3BCEAC', '#540D6E', '#0EAD69', '#E9C46A'];
-    for (var i = 0; i < 60; i++) {
+  function confeti(colores, cantidad) {
+    var cols = colores || ['#EE4266', '#FFD23F', '#3BCEAC', '#540D6E', '#0EAD69', '#E9C46A'];
+    for (var i = 0; i < (cantidad || 60); i++) {
       var c = document.createElement('i');
       c.className = 'jg-confeti';
       c.style.left = Math.random() * 100 + 'vw';
@@ -187,5 +187,129 @@
       if (pct >= .6) confeti();
     }
     mostrar();
+  });
+
+  // ---------- 4. Revelación de sexo con cuenta regresiva y alarma ----------
+  //  revelacion: { cuando: '2027-04-10T17:00:00', codigo: '...' }
+  //  codigo niño: 'SW52aXRhWWEtbmlubw=='   ·   codigo niña: 'SW52aXRhWWEtbmluYQ=='
+  //  (va codificado para que nadie lo descubra mirando el código de la página)
+  document.querySelectorAll('[data-juego="revelacion"]').forEach(function (cont) {
+    var V = J.revelacion; if (!V) { cont.closest('[data-bloque]') ? cont.closest('[data-bloque]').remove() : cont.remove(); return; }
+    var esNino; try { esNino = atob(V.codigo || '').slice(-4) === 'nino'; } catch (e) { esNino = true; }
+    var R = esNino
+      ? { txt: '¡ES NIÑO!', color: '#1E6FE0', claro: '#7DB7FF', confeti: ['#1E6FE0', '#7DB7FF', '#BFE0FF', '#FFFFFF'] }
+      : { txt: '¡ES NIÑA!', color: '#E0287D', claro: '#FF8CC6', confeti: ['#E0287D', '#FF8CC6', '#FFD1E8', '#FFFFFF'] };
+    var momento = new Date(V.cuando);
+    var audio = null, enCurso = false, lanzada = false;
+
+    var css2 = document.createElement('style');
+    css2.textContent = [
+      '.rv-cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}',
+      '.rv-cuenta div{border-radius:16px;padding:10px 0;background:linear-gradient(135deg,#DCEBFF,#FFE0EF)}',
+      '.rv-cuenta b{display:block;font-size:28px;color:#3D4660}.rv-cuenta small{font-size:12px}',
+      '.rv-capa{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#141225;font-family:inherit;padding:20px}',
+      '.rv-num{font-size:min(55vw,320px);font-weight:900;line-height:1;animation:rvlat .9s ease-out}',
+      '.rv-capa p{font-size:20px;margin:10px 0 0;opacity:.85}',
+      '.rv-final{font-size:min(17vw,110px);font-weight:900;line-height:1;letter-spacing:-2px;animation:rvboom .7s cubic-bezier(.2,1.6,.4,1) both,rvlat 1s 0.7s ease-in-out 4}',
+      '.rv-cerrar{position:absolute;bottom:28px;min-height:50px;padding:0 26px;border-radius:25px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}',
+      '@keyframes rvlat{0%{transform:scale(1.35);opacity:.3}40%{transform:scale(1);opacity:1}100%{transform:scale(.95)}}',
+      '@keyframes rvboom{0%{transform:scale(.1) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}',
+      '@keyframes rvfondo{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}'
+    ].join('');
+    document.head.appendChild(css2);
+
+    // ---- sonidos (generados, sin archivos) ----
+    function activarAudio() {
+      if (!audio) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
+      if (audio && audio.state === 'suspended') audio.resume();
+    }
+    function tono(f, dur, tipo, vol) {
+      if (!audio) return;
+      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+      o.type = tipo || 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(vol || .25, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur);
+    }
+    function alarma() {
+      if (!audio) return;
+      var o = audio.createOscillator(), g = audio.createGain(), lfo = audio.createOscillator(), lg = audio.createGain(), t = audio.currentTime;
+      o.type = 'sawtooth'; o.frequency.value = 900;
+      lfo.frequency.value = 2.2; lg.gain.value = 380; lfo.connect(lg); lg.connect(o.frequency);
+      g.gain.setValueAtTime(.22, t); g.gain.setValueAtTime(.22, t + 3.2); g.gain.exponentialRampToValueAtTime(.001, t + 3.6);
+      o.connect(g); g.connect(audio.destination); o.start(t); lfo.start(t); o.stop(t + 3.6); lfo.stop(t + 3.6);
+      [523, 659, 784, 1047].forEach(function (f, k) { setTimeout(function () { tono(f, .5, 'triangle', .3); }, 3700 + k * 140); });
+    }
+
+    // ---- pantalla completa ----
+    function capa() {
+      var c = document.createElement('div');
+      c.className = 'rv-capa'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-live', 'assertive');
+      document.body.appendChild(c); return c;
+    }
+    function revelar(desde) {
+      if (enCurso) return; enCurso = true; activarAudio();
+      var c = capa(), n = desde;
+      function paso() {
+        if (n > 0) {
+          c.innerHTML = '<div class="rv-num">' + n + '</div><p>¿Niño o niña?</p>';
+          tono(n <= 3 ? 1320 : 880, .18, 'square', .25);
+          if (navigator.vibrate) navigator.vibrate(80);
+          n--; setTimeout(paso, 1000);
+        } else final();
+      }
+      function final() {
+        c.style.background = 'radial-gradient(circle at 50% 45%,' + R.claro + ',' + R.color + ' 70%)';
+        c.style.animation = 'rvfondo 1s ease-in-out 5';
+        c.innerHTML = '<div class="rv-final">' + R.txt + '</div><p>' + (V.mensaje || '¡Ya lo sabemos todos!') + '</p><button type="button" class="rv-cerrar">Cerrar</button>';
+        c.querySelector('.rv-cerrar').addEventListener('click', function () { c.remove(); enCurso = false; pintarResultado(); });
+        alarma();
+        if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 600]);
+        confeti(R.confeti, 140);
+        setTimeout(function () { confeti(R.confeti, 100); }, 1400);
+        lanzada = true;
+      }
+      paso();
+    }
+
+    // ---- tarjeta dentro de la invitación ----
+    cont.innerHTML =
+      '<p style="margin:0 0 4px">Todos los celulares sonarán al mismo tiempo en el momento de la revelación.</p>' +
+      '<div class="rv-cuenta"><div><b data-r="d">00</b><small>días</small></div><div><b data-r="h">00</b><small>horas</small></div><div><b data-r="m">00</b><small>min</small></div><div><b data-r="s">00</b><small>seg</small></div></div>' +
+      '<button type="button" class="jg-btn rv-activar" style="background:linear-gradient(90deg,#1E6FE0,#E0287D);color:#fff;width:100%">Activar sonido y alarma</button>' +
+      '<p class="jg-ayuda rv-nota">Tócalo para que tu celular suene cuando llegue el momento.</p>';
+    if (D.demo) {
+      var p = document.createElement('button');
+      p.type = 'button'; p.className = 'jg-btn'; p.textContent = 'Probar cómo será (10 s)';
+      p.style.cssText = 'background:transparent;color:inherit;border:2px dashed currentColor;width:100%';
+      p.addEventListener('click', function () { revelar(10); });
+      cont.appendChild(p);
+    }
+    cont.querySelector('.rv-activar').addEventListener('click', function () {
+      activarAudio(); tono(988, .15, 'sine', .2);
+      this.textContent = '✓ Sonido activado';
+      cont.querySelector('.rv-nota').textContent = 'Deja esta pantalla abierta y súbele el volumen.';
+    });
+
+    function pintarResultado() {
+      cont.innerHTML =
+        '<div style="border-radius:20px;padding:26px 12px;color:#fff;background:radial-gradient(circle at 50% 40%,' + R.claro + ',' + R.color + ' 75%)">' +
+        '<div style="font-size:44px;font-weight:900;line-height:1">' + R.txt + '</div></div>' +
+        '<button type="button" class="jg-btn" style="background:' + R.color + ';color:#fff">Ver la revelación otra vez</button>';
+      cont.querySelector('button').addEventListener('click', function () { revelar(3); });
+    }
+
+    var timer = setInterval(function () {
+      var ms = momento - new Date();
+      if (ms <= 0) {
+        clearInterval(timer);
+        // si la página estaba abierta en el momento exacto, todos ven la cuenta final
+        if (ms > -60000 && !lanzada) revelar(0); else if (!enCurso) pintarResultado();
+        return;
+      }
+      if (ms <= 10500 && !enCurso) { clearInterval(timer); revelar(Math.ceil(ms / 1000)); return; }
+      var s = Math.floor(ms / 1000);
+      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+      Object.keys(v).forEach(function (k) { var el = cont.querySelector('[data-r="' + k + '"]'); if (el) el.textContent = v[k] < 10 ? '0' + v[k] : v[k]; });
+    }, 250);
   });
 })();
