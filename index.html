@@ -8,7 +8,7 @@
 <meta property="og:title" content="InvitaYa · Invítame… pero ya">
 <meta property="og:description" content="Cumpleaños, baby shower, quinceañeros y bodas. Lista en 24 horas, desde S/ 35.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600&family=Pacifico&family=Great+Vibes&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600&family=Pacifico&family=Great+Vibes&family=Cormorant+Garamond:wght@500&family=Bungee&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -53,7 +53,8 @@ section{padding:56px 0}
 .paso p{margin:0;color:var(--suave)}
 /* catálogo */
 .grid-mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.mod{background:#fff;border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mod{position:relative;background:#fff;border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.juegos{position:absolute;top:12px;left:12px;background:#1F1A2E;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:12px}
 .mini{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
 .mod-info{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .mod-info .fila{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -104,7 +105,7 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
     <div class="hero-txt">
       <span class="lema">Invítame… pero ya.</span>
       <h1>Invitaciones digitales que <em>tus invitados sí abren</em></h1>
-      <p>Para cumpleaños, baby shower, quinceañeros y bodas. Se comparten por WhatsApp, tienen cuenta regresiva, mapa y tus invitados confirman con un toque.</p>
+      <p>Para cumpleaños, fiestas con amigos, baby shower, quinceañeros y bodas. Algunas traen juegos. Se comparten por WhatsApp, tienen cuenta regresiva, mapa y tus invitados confirman con un toque.</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="#modelos">Ver modelos</a>
         <a class="btn btn-s" href="#como">¿Cómo funciona?</a>
@@ -139,11 +140,19 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
     <div class="titulo"><h2>Elige tu modelo</h2><p>Toca "Ver ejemplo" para abrir la invitación tal como la verán tus invitados.</p></div>
     <div class="grid-mod">
       <article class="mod" data-mod="cumpleanos">
+        <span class="juegos">Con juegos</span>
         <div class="mini" style="background:#FFD23F;color:#2B2140"><span style="font-weight:700;font-size:11px;letter-spacing:2px">¡ESTÁS INVITADO!</span><span style="font-family:Fredoka;font-size:44px;line-height:1">Mateo</span><span style="width:72px;height:72px;border-radius:50%;background:#EE4266;color:#fff;font-family:Fredoka;font-size:40px;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)">5</span></div>
         <div class="mod-info"><div class="fila"><div><h3 class="js-nombre"></h3><small class="js-evento"></small></div><span class="precio js-precio"></span></div>
           <div class="mod-btns"><a class="btn btn-s js-ver" target="_blank">Ver ejemplo</a><a class="btn btn-p js-elegir" href="#pedido">Lo quiero</a></div></div>
       </article>
+      <article class="mod" data-mod="patas">
+        <span class="juegos" style="background:#C8148A">Con trivia</span>
+        <div class="mini" style="background:radial-gradient(circle at 20% 20%,rgba(255,61,165,.4),transparent 50%),radial-gradient(circle at 85% 75%,rgba(0,229,255,.35),transparent 50%),#0E0B1F;color:#fff"><span style="font-family:Bungee;font-size:64px;line-height:1;color:#FF3DA5;text-shadow:0 0 16px rgba(255,61,165,.8)">30</span><span style="font-family:Bungee;font-size:30px;line-height:1.1;text-shadow:0 0 12px rgba(0,229,255,.7)">Diego</span><span style="font-size:13px;font-weight:600;color:#CFCBEA">¿Cuánto me conoces?</span></div>
+        <div class="mod-info"><div class="fila"><div><h3 class="js-nombre"></h3><small class="js-evento"></small></div><span class="precio js-precio"></span></div>
+          <div class="mod-btns"><a class="btn btn-s js-ver" target="_blank">Ver ejemplo</a><a class="btn btn-p js-elegir" href="#pedido">Lo quiero</a></div></div>
+      </article>
       <article class="mod" data-mod="baby-shower">
+        <span class="juegos">Con juegos</span>
         <div class="mini" style="background:#CFE4F5;color:#3D4660"><span style="font-weight:700;font-size:11px;letter-spacing:3px;color:#5B7BA8">BABY SHOWER</span><span style="font-family:Pacifico;font-size:38px;line-height:1.2">Valentina</span><span style="font-size:13px;font-weight:600">Ya viene en camino</span></div>
         <div class="mod-info"><div class="fila"><div><h3 class="js-nombre"></h3><small class="js-evento"></small></div><span class="precio js-precio"></span></div>
           <div class="mod-btns"><a class="btn btn-s js-ver" target="_blank">Ver ejemplo</a><a class="btn btn-p js-elegir" href="#pedido">Lo quiero</a></div></div>

@@ -10,6 +10,7 @@ window.TIENDA = {
 
   modelos: [
     { id: 'cumpleanos',  nombre: 'Fiesta de colores',  evento: 'Cumpleaños',   precio: 35, archivo: 'modelos/cumpleanos.html' },
+    { id: 'patas',       nombre: 'Juerga con los patas', evento: 'Fiesta con amigos', precio: 45, archivo: 'modelos/patas.html' },
     { id: 'baby-shower', nombre: 'Nubecitas',          evento: 'Baby shower',  precio: 39, archivo: 'modelos/baby-shower.html' },
     { id: 'quince',      nombre: 'Noche de gala',      evento: 'Quinceañero',  precio: 59, archivo: 'modelos/quince.html' },
     { id: 'boda',        nombre: 'Jardín',             evento: 'Boda',         precio: 69, archivo: 'modelos/boda.html' }

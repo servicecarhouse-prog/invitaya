@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación — fiesta con los patas</title>
+<meta property="og:title" content="¡Se viene la juerga! Estás invitado">
+<meta property="og:description" content="Toca para ver la fecha, jugar la trivia y confirmar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 45,
+  titulo: 'Los 30 de Diego',
+  nombres: 'Diego',
+  edad: '30',
+  subtitulo: 'Llegué a los 30 y lo celebro con mis patas',
+  mensaje: 'Una noche de música, comida y anécdotas. Trae tu mejor ánimo, que la juerga va hasta que el cuerpo aguante.',
+  fecha: '2027-02-27T21:00:00',
+  duracionHoras: 6,
+  lugar: 'Depa de Diego',
+  direccion: 'Calle Ejemplo 321, Barranco, Lima',
+  vestimenta: 'Outfit de los 2000',
+  regalo: 'Tu presencia… y si quieres, algo para compartir',
+  whatsapp: '51900000000',
+  colorJuego: '#FF3DA5',
+  juegos: {
+    raspa: { texto: '¡Hay karaoke!', detalle: 'Ve calentando la garganta', color: '#C8148A' },
+    trivia: {
+      preguntas: [
+        { p: '¿Cuál es la comida favorita de Diego?', opciones: ['Ceviche', 'Pollo a la brasa', 'Lomo saltado', 'Anticuchos'], ok: 1 },
+        { p: '¿De qué equipo es hincha?', opciones: ['Alianza Lima', 'Universitario', 'Sporting Cristal', 'Ninguno, odia el fútbol'], ok: 0 },
+        { p: '¿Qué hace siempre en las fiestas?', opciones: ['Se queda dormido', 'Pone la música', 'Baila salsa', 'Desaparece temprano'], ok: 1 },
+        { p: '¿A dónde quiere viajar?', opciones: ['Cusco', 'Japón', 'Brasil', 'México'], ok: 1 },
+        { p: '¿Cuál es su canción para el karaoke?', opciones: ['Cariño bonito', 'Bohemian Rhapsody', 'Despacito', 'De música ligera'], ok: 3 }
+      ]
+    }
+  }
+};
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#F2F0FF;background:#0E0B1F;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 110px}
+.portada{position:relative;overflow:hidden;text-align:center;padding:70px 20px 60px;background:radial-gradient(circle at 20% 20%,rgba(255,61,165,.35),transparent 45%),radial-gradient(circle at 85% 70%,rgba(0,229,255,.3),transparent 45%),#0E0B1F}
+.portada small{display:inline-block;border:2px solid #00E5FF;color:#00E5FF;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:12px;padding:6px 14px;border-radius:20px}
+.edad{font-family:Bungee,sans-serif;font-size:120px;line-height:1;margin:16px 0 0;color:#FF3DA5;text-shadow:0 0 18px rgba(255,61,165,.8),0 0 40px rgba(255,61,165,.5)}
+.portada h1{font-family:Bungee,sans-serif;font-weight:400;font-size:46px;line-height:1.05;margin:6px 0;color:#fff;text-shadow:0 0 14px rgba(0,229,255,.7)}
+.portada p{font-size:18px;color:#CFCBEA;margin:10px auto 0;max-width:340px}
+.tarjeta{background:#17132E;border:1px solid #2C2650;border-radius:24px;padding:26px 22px;margin-top:20px;text-align:center}
+.tarjeta h2{font-family:Bungee,sans-serif;font-weight:400;font-size:22px;margin:0 0 12px;color:#00E5FF}
+.fecha{display:flex;justify-content:center;align-items:center;gap:16px}
+.fecha .num{font-family:Bungee;font-size:60px;line-height:1;color:#FF3DA5}
+.fecha .lado{text-align:left;font-weight:700}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.cuenta div{border:1px solid #FF3DA5;border-radius:14px;padding:10px 0;box-shadow:0 0 12px rgba(255,61,165,.25) inset}
+.cuenta b{display:block;font-family:Bungee;font-size:26px;color:#fff}
+.cuenta small{font-size:12px;color:#CFCBEA}
+.cuenta-fin{font-family:Bungee;font-size:22px;color:#FF3DA5;margin:0}
+.botones{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#FF3DA5;color:#fff}.btn-2{background:transparent;color:#00E5FF;border:2px solid #00E5FF}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{height:50px;border:1px solid #3A3366;border-radius:14px;padding:0 14px;font:inherit;background:#0E0B1F;color:#fff}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:1px solid #3A3366;border-radius:14px;padding:12px;font-weight:600}
+.rsvp-aviso{color:#FF8FC8;font-size:14px;min-height:1em;margin:0}
+.jg-raspa .premio{background:#fff;color:#0E0B1F}
+.pie{text-align:center;font-size:13px;color:#A9A3CC;margin-top:30px}
+.aparece{opacity:0;transform:translateY(20px);transition:.6s}.aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="portada">
+  <small>Estás invitado</small>
+  <div class="edad" data-campo="edad" data-opcional></div>
+  <h1 data-campo="nombres"></h1>
+  <p data-campo="subtitulo"></p>
+</header>
+
+<main class="wrap">
+  <section class="tarjeta aparece">
+    <h2>El plan</h2>
+    <p data-campo="mensaje" style="margin:0;font-size:17px"></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Sorpresa</h2>
+    <div data-juego="raspa"></div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Cuándo?</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Dónde?</h2>
+    <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0;color:#CFCBEA" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>¿Cuánto me conoces?</h2>
+    <div data-juego="trivia"></div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Dress code</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Regalo</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Caes?</h2>
+    <form data-rsvp>
+      <label>Tu nombre<input type="text" name="nombre" autocomplete="name"></label>
+      <label>¿Cuántos van?<select name="personas"><option>1</option><option>2</option><option>3</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> ¡Caigo!</label>
+        <label><input type="radio" name="asiste" value="no"> No llego</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+<script src="juegos.js"></script>
+</body>
+</html>

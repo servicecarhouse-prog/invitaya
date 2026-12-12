@@ -23,7 +23,12 @@ window.DATOS = {
   direccion: 'Calle Ejemplo 456, San Borja, Lima',
   vestimenta: 'Tonos pastel',
   regalo: 'Pañales (etapa 2 o 3) o lo que nazca de tu corazón',
-  whatsapp: '51900000000'
+  whatsapp: '51900000000',
+  colorJuego: '#E59BB4',
+  juegos: {                       // borra "raspa" si no quieren revelar el sexo
+    raspa: { texto: '¡Es niña!', detalle: 'Valentina llega en mayo', color: '#D9668E' },
+    memoria: { fichas: ['🍼', '🧸', '👶', '🎀', '🌙', '⭐'] }
+  }
 };
 </script>
 <style>
@@ -78,6 +83,16 @@ input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;
     <p data-campo="padres" data-opcional style="margin:12px 0 0;font-weight:700;color:#5B7BA8"></p>
   </section>
 
+  <section class="tarjeta aparece" data-bloque>
+    <h2>¿Niño o niña?</h2>
+    <div data-juego="raspa"></div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Juego de memoria</h2>
+    <div data-juego="memoria"></div>
+  </section>
+
   <section class="tarjeta aparece">
     <h2>Fecha</h2>
     <div class="fecha">
@@ -129,5 +144,6 @@ input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;
   <p class="pie">Invitación digital hecha con InvitaYa</p>
 </main>
 <script src="invitacion.js"></script>
+<script src="juegos.js"></script>
 </body>
 </html>
