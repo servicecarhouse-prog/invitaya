@@ -31,6 +31,8 @@
     // música
     '.mz-btn{position:fixed;bottom:78px;right:14px;z-index:80;width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,18,37,.75);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}',
     '.mz-btn.suena svg{animation:sbsube 1s ease-in-out infinite}',
+    '.mz-btn.llama:not(.suena){animation:mzllama 1.4s ease-in-out 6}',
+    '@keyframes mzllama{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}',
     // galería
     '.gl-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:18px;scrollbar-width:none}',
     '.gl-pista::-webkit-scrollbar{display:none}',
@@ -156,7 +158,7 @@
     capa.querySelector('.sb-sobre').addEventListener('click', function () {
       if (capa.classList.contains('abierto')) return;
       capa.classList.add('abierto');
-      iniciarMusica();
+      if (boton) boton.classList.add("llama");
       setTimeout(function () {
         capa.classList.add('fuera');
         document.documentElement.style.overflow = '';
