@@ -24,6 +24,14 @@ window.DATOS = {
   vestimenta: 'Tonos pastel',
   regalo: 'Pañales (etapa 2 o 3) o lo que nazca de tu corazón',
   whatsapp: '51900000000',
+  // sobre animado, fotos y música (melodia: cumple | cuna | boda | vals | fiesta, o musica: 'archivo.mp3')
+  sobre: { fondo: '#CFE4F5', papel: '#F7E1E9', sello: '#5B7BA8', tinta: '#3D4660', iniciales: 'V', texto: 'Baby shower', letra: 'Pacifico, cursive' },
+  melodia: 'cuna',
+  fotos: [
+    'https://images.pexels.com/photos/7802434/pexels-photo-7802434.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/38258862/pexels-photo-38258862.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/7802442/pexels-photo-7802442.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ],
   colorJuego: '#E59BB4',
   juegos: {                       // borra "revelacion" si no quieren revelar el sexo
     // código niño: 'SW52aXRhWWEtbmlubw=='  ·  código niña: 'SW52aXRhWWEtbmluYQ=='
@@ -108,6 +116,11 @@ input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;
     </div>
   </section>
 
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Esperándote</h2>
+    <div data-galeria></div>
+  </section>
+
   <section class="tarjeta aparece">
     <h2>Lugar</h2>
     <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
@@ -145,6 +158,7 @@ input[type=text],select{height:50px;border:2px solid #E2EAF3;border-radius:14px;
   <p class="pie">Invitación digital hecha con InvitaYa</p>
 </main>
 <script src="invitacion.js"></script>
+<script src="extras.js"></script>
 <script src="juegos.js"></script>
 </body>
 </html>

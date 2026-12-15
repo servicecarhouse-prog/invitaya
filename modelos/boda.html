@@ -23,7 +23,16 @@ window.DATOS = {
   direccion: 'Carretera Ejemplo km 12, Pachacámac, Lima',
   vestimenta: 'Formal · evitar el color blanco',
   regalo: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, habrá lluvia de sobres.',
-  whatsapp: '51900000000'
+  whatsapp: '51900000000',
+  // sobre animado, fotos y música (melodia: cumple | cuna | boda | vals | fiesta, o musica: 'archivo.mp3')
+  sobre: { fondo: '#F7F4EC', papel: '#E4DCC8', sello: '#4F6447', tinta: '#4F6447', iniciales: 'D&S', texto: 'Nos casamos', letra: "'Cormorant Garamond', serif" },
+  melodia: 'boda',
+  fotos: [
+    'https://images.pexels.com/photos/38513847/pexels-photo-38513847.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/20167271/pexels-photo-20167271.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/34025278/pexels-photo-34025278.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1801263/pexels-photo-1801263.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ]
 };
 </script>
 <style>
@@ -93,6 +102,11 @@ input[type=text],select{height:50px;border:1px solid #CFC9B6;border-radius:4px;p
     </div>
   </section>
 
+  <section class="bloque aparece" data-bloque>
+    <h2>Nuestra historia</h2>
+    <div data-galeria></div>
+  </section>
+
   <section class="bloque aparece">
     <h2>Recepción</h2>
     <p style="margin:0;font-weight:500;font-size:18px" data-campo="lugar"></p>
@@ -130,5 +144,6 @@ input[type=text],select{height:50px;border:1px solid #CFC9B6;border-radius:4px;p
   <p class="pie">Invitación digital hecha con InvitaYa</p>
 </main>
 <script src="invitacion.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

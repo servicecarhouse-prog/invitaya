@@ -24,6 +24,14 @@ window.DATOS = {
   vestimenta: 'Outfit de los 2000',
   regalo: 'Tu presencia… y si quieres, algo para compartir',
   whatsapp: '51900000000',
+  // sobre animado, fotos y música (melodia: cumple | cuna | boda | vals | fiesta, o musica: 'archivo.mp3')
+  sobre: { fondo: '#0E0B1F', papel: '#2C2650', sello: '#C8148A', tinta: '#00E5FF', iniciales: '30', texto: 'Estás invitado', letra: 'Bungee, sans-serif' },
+  melodia: 'fiesta',
+  fotos: [
+    'https://images.pexels.com/photos/37279663/pexels-photo-37279663.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/6224647/pexels-photo-6224647.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/36697306/pexels-photo-36697306.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ],
   colorJuego: '#FF3DA5',
   juegos: {
     raspa: { texto: '¡Hay karaoke!', detalle: 'Ve calentando la garganta', color: '#C8148A' },
@@ -104,6 +112,11 @@ input[type=text],select{height:50px;border:1px solid #3A3366;border-radius:14px;
     </div>
   </section>
 
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Fotos</h2>
+    <div data-galeria></div>
+  </section>
+
   <section class="tarjeta aparece">
     <h2>¿Dónde?</h2>
     <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
@@ -146,6 +159,7 @@ input[type=text],select{height:50px;border:1px solid #3A3366;border-radius:14px;
   <p class="pie">Invitación digital hecha con InvitaYa</p>
 </main>
 <script src="invitacion.js"></script>
+<script src="extras.js"></script>
 <script src="juegos.js"></script>
 </body>
 </html>

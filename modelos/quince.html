@@ -24,7 +24,15 @@ window.DATOS = {
   direccion: 'Av. Ejemplo 789, Los Olivos, Lima',
   vestimenta: 'Formal / etiqueta',
   regalo: 'Lluvia de sobres',
-  whatsapp: '51900000000'
+  whatsapp: '51900000000',
+  // sobre animado, fotos y música (melodia: cumple | cuna | boda | vals | fiesta, o musica: 'archivo.mp3')
+  sobre: { fondo: '#1E1030', papel: '#3A1D5C', sello: '#B8902A', tinta: '#E9C46A', iniciales: 'XV', texto: 'Mis quince años', letra: "'Great Vibes', cursive" },
+  melodia: 'vals',
+  fotos: [
+    'https://images.pexels.com/photos/32274284/pexels-photo-32274284.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/36669023/pexels-photo-36669023.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/31303437/pexels-photo-31303437.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ]
 };
 </script>
 <style>
@@ -95,6 +103,11 @@ input[type=text],select{height:50px;border:1px solid rgba(233,196,106,.5);border
     </div>
   </section>
 
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Mis fotos</h2>
+    <div data-galeria></div>
+  </section>
+
   <section class="tarjeta aparece">
     <h2>Recepción</h2>
     <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
@@ -132,5 +145,6 @@ input[type=text],select{height:50px;border:1px solid rgba(233,196,106,.5);border
   <p class="pie">Invitación digital hecha con InvitaYa</p>
 </main>
 <script src="invitacion.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
