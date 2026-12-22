@@ -260,7 +260,8 @@
       function final() {
         c.style.background = 'radial-gradient(circle at 50% 45%,' + R.claro + ',' + R.color + ' 70%)';
         c.style.animation = 'rvfondo 1s ease-in-out 5';
-        c.innerHTML = '<div class="rv-final">' + R.txt + '</div><p>' + (V.mensaje || '¡Ya lo sabemos todos!') + '</p><button type="button" class="rv-cerrar">Cerrar</button>';
+        c.innerHTML = '<div class="rv-final">' + R.txt + '</div><p></p><button type="button" class="rv-cerrar">Cerrar</button>';
+        c.querySelector('p').textContent = V.mensaje || '¡Ya lo sabemos todos!';
         c.querySelector('.rv-cerrar').addEventListener('click', function () { c.remove(); enCurso = false; pintarResultado(); });
         alarma();
         if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 600]);
@@ -277,7 +278,7 @@
       '<div class="rv-cuenta"><div><b data-r="d">00</b><small>días</small></div><div><b data-r="h">00</b><small>horas</small></div><div><b data-r="m">00</b><small>min</small></div><div><b data-r="s">00</b><small>seg</small></div></div>' +
       '<button type="button" class="jg-btn rv-activar" style="background:linear-gradient(90deg,#1E6FE0,#E0287D);color:#fff;width:100%">Activar sonido y alarma</button>' +
       '<p class="jg-ayuda rv-nota">Tócalo para que tu celular suene cuando llegue el momento.</p>';
-    if (D.demo) {
+    if (D.demo || D.previa) {
       var p = document.createElement('button');
       p.type = 'button'; p.className = 'jg-btn'; p.textContent = 'Probar cómo será (10 s)';
       p.style.cssText = 'background:transparent;color:inherit;border:2px dashed currentColor;width:100%';
@@ -311,5 +312,86 @@
       var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
       Object.keys(v).forEach(function (k) { var el = cont.querySelector('[data-r="' + k + '"]'); if (el) el.textContent = v[k] < 10 ? '0' + v[k] : v[k]; });
     }, 250);
+  });
+
+  // ---------- 5. Las 12 uvas de Año Nuevo ----------
+  //  uvas: { deseos: [12 textos] }  ·  a medianoche salen los fuegos solos
+  function fuegos(segundos) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { confeti(); return; }
+    var cv = document.createElement('canvas'), x = cv.getContext('2d'), W = innerWidth, H = innerHeight, ch = [];
+    var cols = ['#FFD60A', '#FF6B4A', '#FFF6D6', '#5EE6C5', '#FF9FB2'], fin = performance.now() + segundos * 1000, prox = 0;
+    cv.width = W; cv.height = H;
+    cv.style.cssText = 'position:fixed;inset:0;z-index:99;pointer-events:none';
+    document.body.appendChild(cv);
+    (function cuadro(t) {
+      if (t < fin && t > prox) {
+        prox = t + 380;
+        var cx = W * (.15 + Math.random() * .7), cy = H * (.12 + Math.random() * .4), c = cols[Math.floor(Math.random() * cols.length)];
+        for (var i = 0; i < 46; i++) { var a = i / 46 * 6.283, v = 1.6 + Math.random() * 3; ch.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1, c: c }); }
+      }
+      x.clearRect(0, 0, W, H);
+      ch = ch.filter(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.r -= .014;
+        if (p.r <= 0) return false;
+        x.globalAlpha = p.r; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.6, 0, 6.283); x.fill();
+        return true;
+      });
+      if (t < fin || ch.length) requestAnimationFrame(cuadro); else cv.remove();
+    })(performance.now());
+  }
+
+  document.querySelectorAll('[data-juego="uvas"]').forEach(function (cont) {
+    var U = J.uvas; if (!U) { cont.closest('[data-bloque]') ? cont.closest('[data-bloque]').remove() : cont.remove(); return; }
+    var ev = new Date(D.fecha), anio = ev.getFullYear() + (ev.getMonth() === 11 ? 1 : 0);
+    var deseos = U.deseos || ['Salud', 'Amor', 'Trabajo', 'Viajes', 'Familia', 'Platita', 'Risas', 'Paz', 'Buenos amigos', 'Suerte', 'Sueños cumplidos', '¡Y mucha fiesta!'];
+    var css3 = document.createElement('style');
+    css3.textContent = [
+      '.uv-racimo{display:flex;flex-direction:column;align-items:center;margin:4px 0 8px}',
+      '.uv-racimo div{display:flex;gap:4px;margin-top:-5px}',
+      '.uv{width:58px;height:58px;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 28%,#E9F7A8 0 9%,#A9CF3F 34%,#5F8A1C 100%);color:transparent;font:700 22px/1 inherit;transition:transform .25s,opacity .25s}',
+      '.uv:active{transform:scale(.9)}',
+      '.uv.comida{transform:scale(.62);opacity:.28;cursor:default}',
+      '.uv-tallo{width:6px;height:26px;border-radius:3px;background:#7A5A2E}',
+      '.uv-deseo{font-size:26px;font-weight:700;min-height:1.4em;margin:6px 0 0}'
+    ].join('');
+    document.head.appendChild(css3);
+    var n = 0;
+    function iniciar() {
+      n = 0;
+      cont.innerHTML = '<div class="uv-racimo"><span class="uv-tallo"></span></div><p class="uv-deseo" aria-live="polite"></p><p class="jg-ayuda">Toca cada uva y pide tu deseo</p>';
+      var rac = cont.querySelector('.uv-racimo'), k = 0;
+      [3, 4, 3, 2].forEach(function (cant) {
+        var f = document.createElement('div');
+        for (var i = 0; i < cant; i++) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'uv'; b.setAttribute('aria-label', 'Uva ' + (++k));
+          b.addEventListener('click', comer); f.appendChild(b);
+        }
+        rac.appendChild(f);
+      });
+    }
+    function comer() {
+      if (this.disabled) return;
+      this.disabled = true; this.classList.add('comida');
+      cont.querySelector('.uv-deseo').textContent = deseos[n] || '';
+      n++;
+      if (navigator.vibrate) navigator.vibrate(30);
+      cont.querySelector('.jg-ayuda').textContent = n < 12 ? n + ' de 12 uvas' : '¡Feliz ' + anio + '!';
+      if (n < 12) return;
+      fuegos(4);
+      var otra = document.createElement('button');
+      otra.type = 'button'; otra.className = 'jg-btn'; otra.textContent = 'Otra vez';
+      otra.style.cssText = 'background:transparent;color:inherit;border:2px solid currentColor';
+      otra.addEventListener('click', iniciar);
+      cont.appendChild(otra);
+    }
+    iniciar();
+    // si la invitación está abierta al dar las doce, celebra sola
+    var doce = new Date(anio, 0, 1), falta = doce - new Date();
+    if (falta > 0) var reloj = setInterval(function () {
+      if (new Date() < doce) return;
+      clearInterval(reloj); fuegos(12);
+      cont.querySelector('.uv-deseo').textContent = '¡Feliz ' + anio + '!';
+    }, 500);
   });
 })();

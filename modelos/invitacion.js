@@ -19,7 +19,8 @@
     mes: MESES[fecha.getMonth()],
     anio: String(fecha.getFullYear()),
     diaSemana: DIAS[fecha.getDay()].charAt(0).toUpperCase() + DIAS[fecha.getDay()].slice(1),
-    hora: hora12
+    hora: hora12,
+    anioNuevo: String(fecha.getFullYear() + (fecha.getMonth() === 11 ? 1 : 0))
   };
   document.querySelectorAll('[data-campo]').forEach(function (el) {
     var k = el.getAttribute('data-campo');
@@ -72,11 +73,11 @@
   });
 
   // ---------- Cinta de "ejemplo" ----------
-  if (D.demo) {
+  if (D.demo || D.previa) {
     var c = document.createElement('a');
-    c.href = '../index.html#modelos';
+    c.href = '../index.html' + (D.previa ? '#pedido' : '#modelos');
     c.className = 'cinta-demo';
-    c.textContent = 'Ejemplo · Haz la tuya desde S/ ' + (D.precio || '') + ' →';
+    c.textContent = D.previa ? 'Vista previa · Pedir la mía →' : 'Ejemplo · Haz la tuya desde S/ ' + (D.precio || '') + ' →';
     c.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#111;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:14px 20px;border-radius:30px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap';
     document.body.appendChild(c);
   }

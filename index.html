@@ -8,12 +8,14 @@
 <meta property="og:title" content="InvitaYa · Invítame… pero ya">
 <meta property="og:description" content="Cumpleaños, baby shower, quinceañeros y bodas. Lista en 24 horas, desde S/ 35.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600&family=Pacifico&family=Great+Vibes&family=Cormorant+Garamond:wght@500&family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600&family=Pacifico&family=Great+Vibes&family=Cormorant+Garamond:wght@500&family=Bungee&family=Shrikhand&display=swap" rel="stylesheet">
 <script src="config.js"></script>
+<script src="modelos/personal.js"></script>
+<script src="formulario.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{--tinta:#1F1A2E;--suave:#5E5872;--fondo:#FBF7F2;--acento:#E2445C;--acento-osc:#B8304A;--linea:#ECE5DC}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.55}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
@@ -71,9 +73,9 @@ section{padding:56px 0}
 .pedido{background:#fff;border:1px solid var(--linea);border-radius:26px;padding:28px;max-width:760px;margin:0 auto}
 .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .campos .ancho{grid-column:1/-1}
-label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label{min-width:0;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 label small{font-weight:400;color:var(--suave)}
-input,select,textarea{font:inherit;font-size:15px;border:1px solid #D9D1C5;border-radius:12px;padding:12px 14px;background:#FFFDFB;color:var(--tinta);min-height:48px}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:15px;border:1px solid #D9D1C5;border-radius:12px;padding:12px 14px;background:#FFFDFB;color:var(--tinta);min-height:48px}
 textarea{resize:vertical;min-height:84px}
 .aviso{color:var(--acento-osc);font-weight:600;min-height:1.2em;margin:12px 0 0}
 .resumen{display:none;margin-top:22px;border-top:1px dashed #D9D1C5;padding-top:22px}
@@ -105,7 +107,7 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
     <div class="hero-txt">
       <span class="lema">Invítame… pero ya.</span>
       <h1>Invitaciones digitales que <em>tus invitados sí abren</em></h1>
-      <p>Para cumpleaños, fiestas con amigos, baby shower, quinceañeros y bodas. Algunas traen juegos. Se comparten por WhatsApp, tienen cuenta regresiva, mapa y tus invitados confirman con un toque.</p>
+      <p>Para Año Nuevo, cumpleaños, fiestas con amigos, baby shower, quinceañeros y bodas. Algunas traen juegos. Se comparten por WhatsApp, tienen cuenta regresiva, mapa y tus invitados confirman con un toque.</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="#modelos">Ver modelos</a>
         <a class="btn btn-s" href="#como">¿Cómo funciona?</a>
@@ -128,7 +130,7 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
     <div class="titulo"><h2>Así de fácil</h2><p>Sin apps, sin diseñador, sin vueltas.</p></div>
     <div class="pasos">
       <div class="paso"><b>1</b><h3>Elige tu modelo</h3><p>Mira los ejemplos en vivo desde tu celular y escoge el que más te guste.</p></div>
-      <div class="paso"><b>2</b><h3>Llena tus datos</h3><p>Nombres, fecha, lugar y lo que quieras decir. Te toma 2 minutos.</p></div>
+      <div class="paso"><b>2</b><h3>Llena tus datos</h3><p>Al instante ves cómo queda tu invitación, gratis y antes de pagar.</p></div>
       <div class="paso"><b>3</b><h3>Paga con Yape</h3><p>Yapeas el monto y nos mandas el pedido con la captura por WhatsApp.</p></div>
       <div class="paso"><b>4</b><h3>Recibe tu enlace</h3><p>Te llega tu invitación lista para compartir en todos tus grupos.</p></div>
     </div>
@@ -139,6 +141,12 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
   <div class="cont">
     <div class="titulo"><h2>Elige tu modelo</h2><p>Toca "Ver ejemplo" para abrir la invitación tal como la verán tus invitados.</p></div>
     <div class="grid-mod">
+      <article class="mod" data-mod="ano-nuevo">
+        <span class="juegos" style="background:#0B3B36">Con las 12 uvas</span>
+        <div class="mini" style="background:#FFD60A;color:#0B3B36"><span style="font-weight:700;font-size:13px">Despidamos el año juntos</span><span style="font-family:Shrikhand;font-size:76px;line-height:1;color:#E8502F">2027</span><span style="font-family:Shrikhand;font-size:22px;line-height:1.1">Familia Rojas</span></div>
+        <div class="mod-info"><div class="fila"><div><h3 class="js-nombre"></h3><small class="js-evento"></small></div><span class="precio js-precio"></span></div>
+          <div class="mod-btns"><a class="btn btn-s js-ver" target="_blank">Ver ejemplo</a><a class="btn btn-p js-elegir" href="#pedido">Lo quiero</a></div></div>
+      </article>
       <article class="mod" data-mod="cumpleanos">
         <span class="juegos">Con juegos</span>
         <div class="mini" style="background:#FFD23F;color:#2B2140"><span style="font-weight:700;font-size:11px;letter-spacing:2px">¡ESTÁS INVITADO!</span><span style="font-family:Fredoka;font-size:44px;line-height:1">Mateo</span><span style="width:72px;height:72px;border-radius:50%;background:#EE4266;color:#fff;font-family:Fredoka;font-size:40px;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)">5</span></div>
@@ -190,26 +198,21 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
 
 <section id="pedido">
   <div class="cont">
-    <div class="titulo"><h2>Pide tu invitación</h2><p>Llena tus datos y al final te mostramos cómo pagar.</p></div>
+    <div class="titulo"><h2>Pide tu invitación</h2><p>Llena tus datos y mira cómo queda. Solo pagas si te gusta.</p></div>
     <form class="pedido" id="form" novalidate>
       <div class="campos">
         <label class="ancho">Modelo<select name="modelo" id="modelo" required></select></label>
-        <label class="ancho">Nombre(s) del festejado o de los novios<input name="nombres" required placeholder="Ej.: Mateo · Daniela & Sebastián"></label>
-        <label>Fecha del evento<input type="date" name="fecha" required></label>
-        <label>Hora<input type="time" name="hora" required></label>
-        <label>Lugar<input name="lugar" required placeholder="Ej.: Salón Los Girasoles"></label>
-        <label>Dirección<input name="direccion" required placeholder="Calle, número y distrito"></label>
-        <label class="ancho">Mensaje para tus invitados <small>(opcional, si lo dejas vacío te proponemos uno)</small><textarea name="mensaje"></textarea></label>
-        <label>Vestimenta <small>(opcional)</small><input name="vestimenta" placeholder="Ej.: Formal"></label>
-        <label>Regalo <small>(opcional)</small><input name="regalo" placeholder="Ej.: Lluvia de sobres"></label>
-        <label>Tu nombre<input name="cliente" required autocomplete="name"></label>
-        <label>WhatsApp donde recibirás las confirmaciones<input name="wsp" required inputmode="tel" placeholder="9XX XXX XXX"></label>
       </div>
+      <div class="campos" id="campos" style="margin-top:14px"></div>
+      <div class="campos" style="margin-top:14px"><label class="ancho">Tu nombre<input name="cliente" id="cliente" autocomplete="name"></label></div>
       <p class="aviso" id="aviso" aria-live="polite"></p>
-      <button class="btn btn-p" type="submit" style="width:100%;margin-top:8px">Continuar al pago</button>
+      <button class="btn btn-p" type="submit" style="width:100%;margin-top:8px">Ver cómo queda mi invitación</button>
 
       <div class="resumen" id="resumen">
-        <h3 style="font-size:22px;margin-bottom:12px">Último paso: paga y envía tu pedido</h3>
+        <h3 style="font-size:22px;margin-bottom:12px">Tu invitación está armada</h3>
+        <a class="btn btn-s" id="previa" target="_blank" style="width:100%;border:2px solid var(--tinta)">Abrir mi invitación</a>
+        <p style="color:var(--suave);margin:12px 0 24px">Si quieres cambiar algo, corrige los datos de arriba y vuelve a verla.</p>
+        <h3 style="font-size:22px;margin-bottom:12px">¿Te gustó? Paga y envía tu pedido</h3>
         <div class="pago">
           <div class="yape" aria-hidden="true">Y</div>
           <div class="pago-txt">
@@ -217,7 +220,7 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
             <div>al número <b class="js-yape"></b> a nombre de <b class="js-titular"></b></div>
           </div>
         </div>
-        <p style="color:var(--suave);margin:16px 0">Luego toca el botón: se abrirá WhatsApp con tu pedido ya escrito. Solo adjunta la captura del Yape y envía. Te entregamos tu invitación en menos de <b class="js-entrega"></b>.</p>
+        <p style="color:var(--suave);margin:16px 0">Luego toca el botón: se abrirá WhatsApp con tu pedido ya escrito. Envíalo con la captura del Yape y, si quieres galería, hasta 5 fotos. Te entregamos tu invitación en menos de <b class="js-entrega"></b>.</p>
         <a class="btn btn-p" id="enviar" target="_blank" rel="noopener" style="width:100%;background:#1FA855">Enviar pedido por WhatsApp</a>
       </div>
     </form>
@@ -244,18 +247,21 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
   var T = window.TIENDA;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var modelos = T.modelos.filter(function (m) { return !m.hasta || new Date() < new Date(m.hasta + 'T23:59:59'); });
 
   // Textos generales desde config.js
   $$('.js-entrega').forEach(function (e) { e.textContent = T.entrega; });
   $$('.js-yape').forEach(function (e) { e.textContent = T.yape; });
   $$('.js-titular').forEach(function (e) { e.textContent = T.titularYape; });
   $$('.js-marca').forEach(function (e) { e.textContent = T.nombre; });
-  $$('.js-desde').forEach(function (e) { e.textContent = Math.min.apply(null, T.modelos.map(function (m) { return m.precio; })); });
+  $$('.js-desde').forEach(function (e) { e.textContent = Math.min.apply(null, modelos.map(function (m) { return m.precio; })); });
   $('#flotante').href = 'https://wa.me/' + T.whatsapp + '?text=' + encodeURIComponent('Hola, quiero información sobre las invitaciones digitales.');
 
   // Catálogo y selector
   var sel = $('#modelo');
-  T.modelos.forEach(function (m) {
+  // los modelos de temporada se esconden solos cuando pasa su fecha ("hasta" en config.js)
+  $$('[data-mod]').forEach(function (c) { if (!modelos.some(function (m) { return m.id === c.getAttribute('data-mod'); })) c.remove(); });
+  modelos.forEach(function (m) {
     var o = document.createElement('option');
     o.value = m.id; o.textContent = m.evento + ' · ' + m.nombre + ' — S/ ' + m.precio;
     sel.appendChild(o);
@@ -265,42 +271,44 @@ footer{padding:36px 0 90px;text-align:center;color:var(--suave);font-size:14px;b
     $('.js-evento', card).textContent = m.evento;
     $('.js-precio', card).textContent = 'S/ ' + m.precio;
     $('.js-ver', card).href = m.archivo;
-    $('.js-elegir', card).addEventListener('click', function () { sel.value = m.id; });
+    $('.js-elegir', card).addEventListener('click', function () { sel.value = m.id; cambiarModelo(); });
   });
 
   // Pedido
-  var form = $('#form');
+  var form = $('#form'), caja = $('#campos'), BORRADOR = 'invitaya-borrador';
+  function cambiarModelo() { InvitaForm.montar(caja, sel.value); $('#resumen').classList.remove('ver'); guardar(); }
+  function guardar() {
+    try { localStorage.setItem(BORRADOR, JSON.stringify(Object.assign(InvitaForm.crudo(caja), { _m: sel.value, _c: $('#cliente').value }))); } catch (e) {}
+  }
+  var b = {}; try { b = JSON.parse(localStorage.getItem(BORRADOR)) || {}; } catch (e) {}
+  if (b._m && modelos.some(function (m) { return m.id === b._m; })) sel.value = b._m;
+  $('#cliente').value = b._c || '';
+  InvitaForm.montar(caja, sel.value, b);
+  sel.addEventListener('change', cambiarModelo);
+  form.addEventListener('input', function (e) { if (e.target !== sel) { guardar(); $('#resumen').classList.remove('ver'); } });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = {};
-    new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-    var falta = $$('[required]', form).filter(function (el) { return !el.value.trim(); });
-    if (falta.length) {
-      $('#aviso').textContent = 'Completa los campos que faltan.';
-      falta[0].focus();
-      $('#resumen').classList.remove('ver');
-      return;
-    }
-    var wsp = d.wsp.replace(/\D/g, '');
-    if (wsp.length < 9) { $('#aviso').textContent = 'Revisa el número de WhatsApp.'; form.wsp.focus(); return; }
-    $('#aviso').textContent = '';
-    var m = T.modelos.filter(function (x) { return x.id === d.modelo; })[0];
-    var f = d.fecha.split('-');
+    var r = InvitaForm.leer(caja, sel.value), cliente = $('#cliente').value.trim();
+    if (!r.error && !cliente) r = { error: 'Escribe tu nombre.', campo: $('#cliente') };
+    $('#aviso').textContent = r.error || '';
+    if (r.error) { $('#resumen').classList.remove('ver'); r.campo.focus(); return; }
+    var d = r.datos, m = modelos.filter(function (x) { return x.id === d.modelo; })[0];
+    var f = d.fecha.slice(0, 10).split('-');
     var txt = [
       '*NUEVO PEDIDO — ' + T.nombre + '*',
       'Modelo: ' + m.evento + ' · ' + m.nombre + ' (S/ ' + m.precio + ')',
-      'Nombres: ' + d.nombres,
-      'Fecha: ' + f[2] + '/' + f[1] + '/' + f[0] + ' · ' + d.hora,
-      'Lugar: ' + d.lugar,
-      'Dirección: ' + d.direccion,
-      d.mensaje ? 'Mensaje: ' + d.mensaje : 'Mensaje: (propónganme uno)',
-      d.vestimenta ? 'Vestimenta: ' + d.vestimenta : '',
-      d.regalo ? 'Regalo: ' + d.regalo : '',
-      'Confirmaciones al WhatsApp: ' + d.wsp,
-      'Cliente: ' + d.cliente,
+      'Para: ' + d.nombres,
+      'Fecha: ' + f[2] + '/' + f[1] + '/' + f[0] + ' · ' + d.fecha.slice(11, 16),
+      'Lugar: ' + d.lugar + ', ' + d.direccion,
+      'Cliente: ' + cliente,
       '',
-      'Adjunto la captura del Yape por S/ ' + m.precio + '.'
-    ].filter(function (x, i, a) { return x !== '' || i === a.length - 2; }).join('\n');
+      'Adjunto la captura del Yape por S/ ' + m.precio + '.',
+      '',
+      'Código del pedido (no borrar):',
+      'IY.' + InvitaPersonal.codificar(d)
+    ].join('\n');
+    $('#previa').href = m.archivo + '#i=' + InvitaPersonal.codificar(Object.assign({ previa: 1 }, d));
     $('#monto').textContent = 'S/ ' + m.precio;
     $('#enviar').href = 'https://wa.me/' + T.whatsapp + '?text=' + encodeURIComponent(txt);
     $('#resumen').classList.add('ver');

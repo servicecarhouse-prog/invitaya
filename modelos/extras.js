@@ -3,7 +3,7 @@
 //  Se configuran en window.DATOS:
 //    sobre:   { fondo, papel, sello, tinta, iniciales, texto }
 //    fotos:   ['url1', 'url2', ...]         → <div data-galeria></div>
-//    melodia: 'cumple' | 'cuna' | 'boda' | 'vals' | 'fiesta'
+//    melodia: 'cumple' | 'cuna' | 'boda' | 'vals' | 'fiesta' | 'anio'
 //    musica:  'cancion.mp3'                 → (opcional) reemplaza la melodía
 // =====================================================
 (function () {
@@ -64,6 +64,7 @@
     cuna:   { bpm: 84,  tipo: 'caja', notas: seq('E5:.5 E5:.5 G5:2 E5:.5 E5:.5 G5:2 E5:.5 G5:.5 C6:1 B5:1.5 A5:.5 A5:1 G5:1 D5:.5 E5:.5 F5:1 D5:1 D5:.5 E5:.5 F5:2 D5:.5 F5:.5 B5:.5 A5:.5 G5:1 B5:1 C6:3 -:2') },
     boda:   { bpm: 76,  tipo: 'caja', notas: arpegios([['D4','F#4','A4','D5'],['A3','C#4','E4','A4'],['B3','D4','F#4','B4'],['F#3','A3','C#4','F#4'],['G3','B3','D4','G4'],['D4','F#4','A4','D5'],['G3','B3','D4','G4'],['A3','C#4','E4','A4']], .5) },
     vals:   { bpm: 150, tipo: 'caja', notas: seq('D4:1 D4:1 F#4:1 A4:1 A4:2 A5:1 A5:2 F#5:1 F#5:2 D4:1 D4:1 F#4:1 A4:1 A4:2 A5:1 A5:2 G5:1 G5:2 C#4:1 C#4:1 E4:1 B4:1 B4:2 B5:1 B5:2 G5:1 G5:2 C#4:1 C#4:1 E4:1 B4:1 B4:2 B5:1 B5:2 F#5:1 F#5:2 -:3') },
+    anio:   { bpm: 104, tipo: 'caja', notas: seq('C4:1 F4:1.5 F4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 F4:.5 A4:1 C5:1 D5:3 D5:1 C5:1.5 A4:.5 A4:1 F4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 D4:.5 D4:1 C4:1 F4:3 -:2') },
     fiesta: { bpm: 124, tipo: 'synth', notas: arpegios([['A3','C4','E4','A4'],['F3','A3','C4','F4'],['C4','E4','G4','C5'],['G3','B3','D4','G4']], .5) }
   };
 

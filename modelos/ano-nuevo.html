@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de Año Nuevo</title>
+<meta property="og:title" content="Te esperamos para recibir el Año Nuevo">
+<meta property="og:description" content="Toca para ver la hora, el lugar y comerte las 12 uvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+// ====== DATOS DEL CLIENTE — cambia solo esto ======
+window.DATOS = {
+  demo: true, precio: 39,
+  titulo: 'Año Nuevo con la familia Rojas',
+  nombres: 'Familia Rojas',
+  subtitulo: 'Despidamos el año juntos',
+  mensaje: 'Cena, brindis, doce uvas y baile hasta que amanezca. Solo faltas tú.',
+  fecha: '2026-12-31T21:00:00',
+  duracionHoras: 8,
+  lugar: 'Casa de los Rojas',
+  direccion: 'Calle Ejemplo 210, Miraflores, Lima',
+  vestimenta: 'Algo amarillo para la suerte',
+  regalo: 'Una bebida para compartir',
+  whatsapp: '51900000000',
+  sobre: { fondo: '#FFD60A', papel: '#0B3B36', sello: '#E8502F', tinta: '#0B3B36', iniciales: 'F', texto: 'Año Nuevo', letra: 'Shrikhand, serif' },
+  melodia: 'anio',
+  fotos: [
+    'https://images.pexels.com/photos/36697306/pexels-photo-36697306.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/37279663/pexels-photo-37279663.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ],
+  colorJuego: '#E8502F',
+  juegos: { uvas: {} }        // las 12 uvas; a medianoche salen fuegos artificiales
+};
+</script>
+<script src="personal.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#FFF8E1;background:#0B3B36;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 110px}
+.portada{position:relative;overflow:hidden;text-align:center;padding:64px 20px 74px;background:#FFD60A;color:#0B3B36;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%)}
+.portada .previo{margin:0;font-weight:700;font-size:19px}
+.anio{font-family:Shrikhand,serif;font-size:min(28vw,140px);line-height:.95;margin:10px 0 14px;color:#E8502F}
+.portada h1{font-family:Shrikhand,serif;font-weight:400;font-size:36px;line-height:1.1;margin:0}
+.tarjeta{padding:34px 4px;text-align:center;border-bottom:2px dashed rgba(255,214,10,.35)}
+.tarjeta h2{font-family:Shrikhand,serif;font-weight:400;font-size:27px;line-height:1.15;margin:0 0 12px;color:#FFD60A}
+.fecha{display:flex;justify-content:center;align-items:center;gap:16px}
+.fecha .num{font-family:Shrikhand,serif;font-size:74px;line-height:1;color:#FF8A66}
+.fecha .lado{text-align:left;font-weight:700;font-size:18px;line-height:1.35}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cuenta div{border-radius:14px;padding:12px 0;background:#FFD60A;color:#0B3B36}
+.cuenta b{display:block;font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.cuenta small{font-size:13px;font-weight:600}
+.cuenta-fin{grid-column:1/-1;font-family:Shrikhand;font-size:24px;color:#FFD60A;margin:0}
+.uv-deseo{font-family:Shrikhand,serif;font-weight:400;color:#FFD60A}
+.botones{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-1{background:#FFD60A;color:#0B3B36}.btn-2{background:transparent;color:#FFF8E1;border:2px solid #FFF8E1}
+form{text-align:left;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{height:50px;border:2px solid #2C6B63;border-radius:14px;padding:0 14px;font:inherit;background:#072A27;color:#FFF8E1}
+.opc{display:flex;gap:10px}.opc label{flex:1;flex-direction:row;align-items:center;gap:8px;border:2px solid #2C6B63;border-radius:14px;padding:12px;font-weight:600}
+.rsvp-aviso{color:#FFB59E;font-size:15px;min-height:1em;margin:0}
+.pie{text-align:center;font-size:14px;color:#A9C9C4;margin-top:30px}
+.aparece{opacity:0;transform:translateY(20px);transition:.6s}.aparece.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <p class="previo" data-campo="subtitulo"></p>
+  <div class="anio" data-campo="anioNuevo"></div>
+  <h1 data-campo="nombres"></h1>
+</header>
+
+<main class="wrap">
+  <section class="tarjeta aparece">
+    <h2>El plan</h2>
+    <p data-campo="mensaje" style="margin:0;font-size:17px"></p>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Cuándo?</h2>
+    <div class="fecha">
+      <span class="num" data-campo="dia"></span>
+      <div class="lado"><div data-campo="diaSemana"></div><div><span data-campo="mes"></span> <span data-campo="anio"></span></div><div data-campo="hora"></div></div>
+    </div>
+    <div class="cuenta" data-cuenta>
+      <div><b data-u="d">00</b><small>días</small></div>
+      <div><b data-u="h">00</b><small>horas</small></div>
+      <div><b data-u="m">00</b><small>min</small></div>
+      <div><b data-u="s">00</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Fotos</h2>
+    <div data-galeria></div>
+  </section>
+
+  <section class="tarjeta aparece">
+    <h2>¿Dónde?</h2>
+    <p style="margin:0;font-weight:700;font-size:18px" data-campo="lugar"></p>
+    <p style="margin:4px 0 0;color:#C9DDD9" data-campo="direccion"></p>
+    <div class="botones">
+      <a class="btn btn-1" data-mapa target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-2" data-calendario target="_blank" rel="noopener">Agendar</a>
+    </div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Tus doce uvas</h2>
+    <div data-juego="uvas"></div>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Ven con</h2>
+    <p style="margin:0" data-campo="vestimenta" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" data-bloque>
+    <h2>Trae</h2>
+    <p style="margin:0" data-campo="regalo" data-opcional></p>
+  </section>
+
+  <section class="tarjeta aparece" style="border:0">
+    <h2>¿Recibes el año con nosotros?</h2>
+    <form data-rsvp>
+      <label>Tu nombre<input type="text" name="nombre" autocomplete="name"></label>
+      <label>¿Cuántos van?<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <div class="opc" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="asiste" value="si"> Sí, voy</label>
+        <label><input type="radio" name="asiste" value="no"> No podré</label>
+      </div>
+      <p class="rsvp-aviso" aria-live="polite"></p>
+      <button class="btn btn-1" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <p class="pie">Invitación digital hecha con InvitaYa</p>
+</main>
+<script src="invitacion.js"></script>
+<script src="extras.js"></script>
+<script src="juegos.js"></script>
+</body>
+</html>

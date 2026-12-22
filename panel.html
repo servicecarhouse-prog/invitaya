@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de pedidos — InvitaYa</title>
+<script src="config.js"></script>
+<script src="modelos/personal.js"></script>
+<script src="formulario.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#F4F3F0;color:#1F1A2E}
+main{max-width:720px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 12px}p{margin:0 0 12px}
+.nota{color:#5E5872;font-size:15px}
+.caja{background:#fff;border-radius:16px;padding:20px;margin-top:16px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.campos .ancho{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}label small{font-weight:400;color:#5E5872}
+input,select,textarea{font:inherit;width:100%;border:1px solid #CFC9D6;border-radius:10px;padding:11px 12px;min-height:48px;background:#fff;color:inherit}
+textarea{min-height:110px;resize:vertical}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;border:0;border-radius:12px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;color:#fff;background:#1F1A2E;margin-top:12px}
+.btn.v{background:#187A41}.btn.s{background:#fff;color:#1F1A2E;box-shadow:inset 0 0 0 2px #1F1A2E}
+.aviso{color:#B8304A;font-weight:600;min-height:1.5em;margin:10px 0 0}
+[hidden]{display:none!important}
+@media (max-width:560px){.campos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel de pedidos</h1>
+  <p class="nota">Pega el mensaje del cliente y sale su invitación lista para enviar.</p>
+
+  <section class="caja">
+    <label>Mensaje del pedido, completo<textarea id="pegado" placeholder="Copia el mensaje de WhatsApp y pégalo aquí"></textarea></label>
+    <button class="btn" id="cargar" type="button">Cargar pedido</button>
+    <button class="btn s" id="nuevo" type="button">Llenar uno a mano</button>
+    <p class="aviso" id="aviso1" aria-live="polite"></p>
+  </section>
+
+  <form class="caja" id="form" hidden novalidate>
+    <h2>Datos de la invitación</h2>
+    <div class="campos">
+      <label class="ancho">Modelo<select id="modelo"></select></label>
+    </div>
+    <div class="campos" id="campos" style="margin-top:14px"></div>
+    <div class="campos" style="margin-top:14px">
+      <label class="ancho"><span>Fotos <small>(una por línea: nombre del archivo en clientes/fotos/, o enlace https)</small></span><textarea id="fotos" placeholder="mateo-1.jpg"></textarea></label>
+    </div>
+    <p class="aviso" id="aviso2" aria-live="polite"></p>
+    <button class="btn" type="submit">Armar invitación</button>
+  </form>
+
+  <section class="caja" id="listo" hidden>
+    <h2>Invitación lista</h2>
+    <p class="nota">Envíala solo si ya entró el Yape de <b id="monto"></b>.</p>
+    <a class="btn s" id="ver" target="_blank">Revisarla</a>
+    <button class="btn" id="copiar" type="button">Copiar enlace</button>
+    <a class="btn v" id="mandar" target="_blank" rel="noopener">Enviarla al cliente por WhatsApp</a>
+    <p class="nota" style="margin:14px 0 0">Si el cliente pide un cambio, corrige los datos, ármala otra vez y mándale el enlace nuevo. El enlace anterior sigue mostrando los datos viejos.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var T = window.TIENDA, $ = function (s) { return document.querySelector(s); };
+  var sel = $('#modelo'), caja = $('#campos');
+  T.modelos.forEach(function (m) { sel.add(new Option(m.evento + ' · ' + m.nombre, m.id)); });
+
+  function abrir(o) {
+    sel.value = o ? o.modelo : T.modelos[0].id;
+    caja.textContent = '';
+    InvitaForm.montar(caja, sel.value, o ? InvitaForm.aCampos(o) : {});
+    $('#fotos').value = (o && o.fotos || []).join('\n');
+    $('#form').hidden = false; $('#listo').hidden = true;
+    $('#form').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('#cargar').addEventListener('click', function () {
+    // acepta el mensaje del pedido o el enlace de una invitación ya hecha
+    var c = /(?:IY\.|#i=)([A-Za-z0-9_-]+)/.exec($('#pegado').value);
+    var o = c && InvitaPersonal.decodificar(c[1]);
+    $('#aviso1').textContent = o ? '' : c ? 'El código está cortado. Copia el mensaje completo.' : 'No encuentro el código del pedido (empieza con IY.).';
+    if (o) abrir(o);
+  });
+  $('#nuevo').addEventListener('click', function () { abrir(null); });
+  sel.addEventListener('change', function () { InvitaForm.montar(caja, sel.value); });
+  $('#form').addEventListener('input', function () { $('#listo').hidden = true; });
+
+  $('#form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = InvitaForm.leer(caja, sel.value);
+    $('#aviso2').textContent = r.error || '';
+    if (r.error) { r.campo.focus(); return; }
+    var d = r.datos, m = T.modelos.filter(function (x) { return x.id === d.modelo; })[0];
+    var fotos = $('#fotos').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (fotos.length) d.fotos = fotos;
+    var url = new URL(m.archivo, location.href).href + '#i=' + InvitaPersonal.codificar(d);
+    $('#monto').textContent = 'S/ ' + m.precio;
+    $('#ver').href = url;
+    $('#mandar').href = 'https://wa.me/' + d.whatsapp + '?text=' + encodeURIComponent('¡Tu invitación está lista! 🎉\nRevísala y compártela con tus invitados:\n\n' + url);
+    $('#copiar').textContent = 'Copiar enlace';
+    $('#copiar').onclick = function () {
+      navigator.clipboard.writeText(url).then(function () { $('#copiar').textContent = 'Enlace copiado'; },
+        function () { prompt('Copia el enlace:', url); });
+    };
+    $('#listo').hidden = false;
+    $('#listo').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
